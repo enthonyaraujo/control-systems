@@ -538,7 +538,7 @@ Considere o seguinte diagrama de blocos:
 \tikzset{block/.style={draw,minimum width=7mm,minimum height=8mm,inner sep=2pt},sum/.style={draw,circle,minimum size=5.5mm,inner sep=0pt}}
 \node[sum] (s1) at (0.9,0) {};
 \node[block] (i1) at (2.2,0) {$\int$};
-\node[block] (ki) at (3.6,0) {$K_I$};
+\node[block] (ki) at (3.6,0) {$k_i$};
 \node[sum] (s2) at (5.05,0) {};
 \node[block] (b) at (6.2,0) {$B$};
 \node[sum] (s3) at (7.45,0) {};
@@ -549,7 +549,7 @@ Considere o seguinte diagrama de blocos:
 \draw[->] (-.1,0) node[left] {$r(t)$} -- (s1.west);
 \draw[->] (s1.east) -- node[above] {$e$} (i1.west);
 \draw[->] (i1.east) -- node[above] {$v$} (ki.west);
-\draw[->] (ki.east) -- node[above] {$K_Iv$} (s2.west);
+\draw[->] (ki.east) -- node[above] {$k_iv$} (s2.west);
 \draw[->] (s2.east) -- node[above] {$u(t)$} (b.west);
 \draw[->] (b.east) -- (s3.west);
 \draw[->] (s3.east) -- (i2.west);
@@ -561,7 +561,7 @@ Considere o seguinte diagrama de blocos:
 \draw[->] (k.west) -- node[above] {$Kx(t)$} (5.05,-2.25) -- (s2.south);
 \draw[->] (11.5,0) -- (11.5,-3.45) -- (.9,-3.45) -- (s1.south);
 \foreach \x/\y in {9.8/0,9.8/-1.15,11.5/0} {\fill (\x,\y) circle (1.4pt);}
-\foreach \x/\y/\s in {.5/.23/+, .55/-.42/-,4.65/-.18/-,5.35/-.43/-,7.05/.23/+,7.1/-.43/+} {\node at (\x,\y) {$\s$};}
+\foreach \x/\y/\s in {.5/.23/+, .55/-.42/-,4.65/-.18/+,5.35/-.43/-,7.05/.23/+,7.1/-.43/+} {\node at (\x,\y) {$\s$};}
 \draw (1.8,-.65) -- (1.8,-.82) -- (4,-.82) -- (4,-.65);
 \node[below,font=\scriptsize,align=center] at (2.9,-.85) {ação integral};
 \node[below,font=\scriptsize] at (8.75,-2.7) {proporcional};
@@ -577,14 +577,14 @@ $$y(t)=Cx(t)\tag{II}$$
 
 **Lei de controle:**
 
-$$u(t)=-Kx(t)-K_Iv(t)\tag{III}$$
+$$u(t)=-Kx(t)+k_iv(t)\tag{III}$$
 
 $$e(t)=r(t)-y(t)\tag{IV}$$
 
 Substituindo (III) em (I):
 
 $$
-\begin{aligned}\dot x(t)&=Ax(t)+B(-Kx(t)-K_Iv)\\\dot x(t)&=Ax(t)-BKx(t)-BK_Iv\end{aligned}
+\begin{aligned}\dot x(t)&=Ax(t)+B(-Kx(t)+k_iv)\\\dot x(t)&=Ax(t)-BKx(t)+Bk_iv\end{aligned}
 $$
 
 $$\dot v(t)=e(t)=r(t)-y(t)\tag{V}$$
@@ -599,15 +599,15 @@ $$
 \begin{bmatrix}\dot x\\\dot v\end{bmatrix}=
 \underbrace{\begin{bmatrix}A&0\\-C&0\end{bmatrix}}_{\hat A}\begin{bmatrix}x\\v\end{bmatrix}-
 \underbrace{\begin{bmatrix}B\\0\end{bmatrix}}_{\hat B}
-\underbrace{\begin{bmatrix}K&K_I\end{bmatrix}}_{\hat K}\begin{bmatrix}x\\v\end{bmatrix}+
+\underbrace{\begin{bmatrix}K&-k_i\end{bmatrix}}_{\hat K}\begin{bmatrix}x\\v\end{bmatrix}+
 \begin{bmatrix}0\\1\end{bmatrix}r
 $$
 
 O diagrama considera $D=0$ e uma única entrada e saída. Definindo $\hat x=\begin{bmatrix}x^T&v\end{bmatrix}^T$, a matriz de malha fechada é:
 
-$$\hat A-\hat B\hat K=\begin{bmatrix}A-BK&-BK_I\\-C&0\end{bmatrix}$$
+$$\hat A-\hat B\hat K=\begin{bmatrix}A-BK&Bk_i\\-C&0\end{bmatrix}$$
 
-**Convenção de sinais:** adotamos $\dot v=r-y$ e $\hat K=\begin{bmatrix}K&K_I\end{bmatrix}$, de modo que $u=-\hat K\hat x=-Kx-K_Iv$. O símbolo $K_I$ aparece sem sinal negativo no vetor de ganhos, mas seu valor é determinado pelo projeto e pode ser negativo. Se a lei for escrita com $+K_I^{(+)}v$, então $K_I^{(+)}=-K_I$.
+**Convenção de sinais:** adotamos $\dot v=r-y$ e $u=-Kx+k_iv$. Para escrever $u=-\hat K\hat x$ e conservar a fórmula $\hat A-\hat B\hat K$, o vetor aumentado deve ser $\hat K=\begin{bmatrix}K&-k_i\end{bmatrix}$. O ganho integral $k_i$ conserva o valor que multiplica $v$ na lei de controle; o sinal negativo no vetor aumentado resulta do sinal global de $-\hat K\hat x$.
 
 **Teorema:** para o sistema aumentado com $D=0$ e $p$ saídas integradas, o par $(\hat A,\hat B)$ é controlável se, e somente se, $(A,B)$ for controlável e
 
@@ -617,7 +617,7 @@ No caso SISO, a matriz do teste é quadrada, de ordem $n+1$. A condição adicio
 
 Se a malha fechada aumentada for assintoticamente estável e $r$ for constante, então $\dot v(t)\to0$ e, consequentemente, $e(t)\to0$. A propriedade pressupõe o modelo e a lei de controle adotados, sem saturação do atuador que inviabilize o equilíbrio. A ação integral permite rejeitar erros constantes enquanto a estabilidade e a existência do equilíbrio forem preservadas.
 
-**Exemplo:** calcule $K$ e $K_I$ de modo a se ter rastreamento de referência constante e os seguintes autovalores de malha fechada: $-2$, $-2$ e $-2$, para o seguinte sistema:
+**Exemplo:** calcule $K$ e $k_i$ de modo a se ter rastreamento de referência constante e os seguintes autovalores de malha fechada: $-2$, $-2$ e $-2$, para o seguinte sistema:
 
 $$\dot x(t)=\begin{bmatrix}-1&2\\2&-1\end{bmatrix}x(t)+\begin{bmatrix}0\\1\end{bmatrix}u(t)$$
 
@@ -662,46 +662,46 @@ $$\Delta_d=s^3+6s^2+12s+8$$
 
 **2) Polinômio de malha fechada:**
 
-$$\hat K=\begin{bmatrix}K&K_I\end{bmatrix}=\begin{bmatrix}K_1&K_2&K_I\end{bmatrix}$$
+$$\hat K=\begin{bmatrix}K&-k_i\end{bmatrix}=\begin{bmatrix}K_1&K_2&-k_i\end{bmatrix}$$
 
 $$\Delta_{mf}(s)=\det(\hat A-\hat B\hat K-sI)$$
 
 $$
-\hat A-\hat B\hat K=\begin{bmatrix}-1&2&0\\2&-1&0\\0&-1&0\end{bmatrix}-\begin{bmatrix}0\\1\\0\end{bmatrix}\begin{bmatrix}K_1&K_2&K_I\end{bmatrix}
+\hat A-\hat B\hat K=\begin{bmatrix}-1&2&0\\2&-1&0\\0&-1&0\end{bmatrix}-\begin{bmatrix}0\\1\\0\end{bmatrix}\begin{bmatrix}K_1&K_2&-k_i\end{bmatrix}
 $$
 
-$$\hat A-\hat B\hat K=\begin{bmatrix}-1&2&0\\2-K_1&-1-K_2&-K_I\\0&-1&0\end{bmatrix}$$
+$$\hat A-\hat B\hat K=\begin{bmatrix}-1&2&0\\2-K_1&-1-K_2&k_i\\0&-1&0\end{bmatrix}$$
 
-$$\Delta_{mf}(s)=\begin{vmatrix}-1-s&2&0\\2-K_1&-1-K_2-s&-K_I\\0&-1&-s\end{vmatrix}$$
+$$\Delta_{mf}(s)=\begin{vmatrix}-1-s&2&0\\2-K_1&-1-K_2-s&k_i\\0&-1&-s\end{vmatrix}$$
 
 Aplicando a regra de Sarrus (ou expandindo pela primeira linha):
 
 $$
 \begin{aligned}
-\Delta_{mf}(s)&=-(s+1)[s(s+1+K_2)-K_I]+2s(2-K_1)\\
-&=-s^3-(K_2+2)s^2-(K_2+2K_1-K_I-3)s+K_I
+\Delta_{mf}(s)&=-(s+1)[s(s+1+K_2)+k_i]+2s(2-K_1)\\
+&=-s^3-(K_2+2)s^2-(K_2+2K_1+k_i-3)s-k_i
 \end{aligned}
 $$
 
 Como a matriz aumentada é de ordem 3, $\det(\hat A-\hat B\hat K-sI)=-\det(sI-(\hat A-\hat B\hat K))$. Multiplicamos todo o polinômio por $-1$ para obter o polinômio mônico, sem alterar suas raízes:
 
-$$-\Delta_{mf}(s)=s^3+(K_2+2)s^2+(K_2+2K_1-K_I-3)s-K_I$$
+$$-\Delta_{mf}(s)=s^3+(K_2+2)s^2+(K_2+2K_1+k_i-3)s+k_i$
 
 Igualando $-\Delta_{mf}(s)=\Delta_d(s)$ e comparando os coeficientes:
 
-$$-K_I=8\Rightarrow\boxed{K_I=-8}$$
+$\boxed{k_i=8}$
 
 $$K_2+2=6\Rightarrow\boxed{K_2=4}$$
 
-$$K_2+2K_1-K_I-3=12\Rightarrow\boxed{K_1=\frac32}$$
+$$K_2+2K_1+k_i-3=12\Rightarrow\boxed{K_1=\frac32}$$
 
 Portanto:
 
-$$\boxed{K=\begin{bmatrix}\frac32&4\end{bmatrix},\qquad K_I=-8}$$
+$$\boxed{K=\begin{bmatrix}\frac32&4\end{bmatrix},\qquad k_i=8}$$
 
 $$\boxed{\hat K=\begin{bmatrix}\frac32&4&-8\end{bmatrix}}$$
 
-A lei de controle é $u(t)=-Kx(t)-K_Iv(t)=-\frac32x_1(t)-4x_2(t)+8v(t)$.
+A lei de controle é $u(t)=-Kx(t)+k_iv(t)=-\frac32x_1(t)-4x_2(t)+8v(t)$.
 
 Verificando:
 
