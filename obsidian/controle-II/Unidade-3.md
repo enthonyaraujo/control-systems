@@ -685,11 +685,11 @@ $$
 
 Como a matriz aumentada é de ordem 3, $\det(\hat A-\hat B\hat K-sI)=-\det(sI-(\hat A-\hat B\hat K))$. Multiplicamos todo o polinômio por $-1$ para obter o polinômio mônico, sem alterar suas raízes:
 
-$$-\Delta_{mf}(s)=s^3+(K_2+2)s^2+(K_2+2K_1+k_i-3)s+k_i$
+$$-\Delta_{mf}(s)=s^3+(K_2+2)s^2+(K_2+2K_1+k_i-3)s+k_i$$
 
 Igualando $-\Delta_{mf}(s)=\Delta_d(s)$ e comparando os coeficientes:
 
-$\boxed{k_i=8}$
+$$\boxed{k_i=8}$$
 
 $$K_2+2=6\Rightarrow\boxed{K_2=4}$$
 
