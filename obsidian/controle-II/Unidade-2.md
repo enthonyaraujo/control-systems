@@ -1513,12 +1513,3 @@ A tabela distingue a solução geométrica (polos desejados) da verificação de
 | PI — alternativa | $1{,}7+2{,}5/s$ | 0,04% | 0,74 s (5%) | 0 | Atende a limites de 0,63% e 1,5 s |
 
 Nos projetos com rampa, verifica-se separadamente o erro final. Não se aplica diretamente o sobressinal percentual de um degrau à saída de uma rampa.
-
-## Referências acadêmicas da revisão
-
-- University of Michigan. [Control Tutorials for MATLAB and Simulink — System Analysis](https://ctms.engin.umich.edu/CTMS/?example=Introduction&section=SystemAnalysis). Métricas temporais, estabilidade e modelos de segunda ordem.
-- University of Michigan. [Motor Position: Root Locus Controller Design](https://ctms.engin.umich.edu/CTMS/?example=MotorPosition&section=ControlRootLocus). Projeto pelo LGR e conferência da resposta temporal.
-- Iqbal, K. [Introduction to Control Systems — Chapter 5: Control System Design with Root Locus](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/05%3A_Control_System_Design_with_Root_Locus). Condições de fase e módulo, avanço, atraso, PD, PI e PID.
-- Iqbal, K. [Controller Realization](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/05%3A_Control_System_Design_with_Root_Locus/5.06%3A_Controller_Realization). Implementações analógicas com amplificadores operacionais.
-
-Leituras complementares recomendadas: Katsuhiko Ogata, *Engenharia de Controle Moderno*; Norman S. Nise, *Engenharia de Sistemas de Controle*. Não foram consultadas páginas específicas desses livros nesta revisão.

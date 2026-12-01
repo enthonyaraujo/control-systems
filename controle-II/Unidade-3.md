@@ -968,14 +968,3 @@ A-LC=\begin{bmatrix}-1&-60{,}5\\2&-23\end{bmatrix}
 ```
 
 Logo, os dois autovalores são $`-12`$, como solicitado.
-
-
-## Referências para conferência teórica
-
-- University of Michigan / Carnegie Mellon University. *Control Tutorials for MATLAB and Simulink — Introduction: State-Space Methods for Controller Design*. [Material acadêmico](https://ctms.engin.umich.edu/CTMS/?example=Introduction&section=ControlStateSpace). Representação, controlabilidade, observabilidade, realimentação e estimação.
-- IQBAL, Kamran. *Introduction to Control Systems*. Engineering LibreTexts, seções [8.3 — State-Space Realization of Transfer Function Models](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/08%3A_State_Variable_Models/8.03%3A_Realization_of_Transfer_Function_Models) e [9.1 — Controller Design in State-Space](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/09%3A_Controller_Design_for_State_Variable_Models/9.01%3A_Controller_Design_in_Sate-Space).
-- DAHLEH, Mohammed; DAHLEH, Munther A.; VERGHESE, George. *Dynamic Systems and Control*. [Seção 12.1 — The Transfer Function Matrix](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Book%3A_Dynamic_Systems_and_Control_%28Dahleh_Dahleh_and_Verghese%29/12%3A_Modal_decomposition_of_state-space_models/12.01%3A_The_Transfer_Function_Matrix).
-- ÅSTRÖM, Karl J.; MURRAY, Richard M. *Feedback Systems: An Introduction for Scientists and Engineers*. [State Feedback — FBSwiki](https://www.cds.caltech.edu/~murray/FBS/State_Feedback.html), seção sobre ação integral. A convenção de sinal do integrador pode diferir da adotada nesta unidade.
-- University of Illinois Urbana-Champaign. *ECE 486 Control Systems — Lecture 22*. [State observers and pole placement](https://courses.physics.illinois.edu/ece486/sp2026/documentation/handbook/lec22.html).
-
-Leituras clássicas complementares (não utilizadas para citações de páginas específicas nesta revisão): K. Ogata, *Modern Control Engineering*; N. S. Nise, *Control Systems Engineering*; C.-T. Chen, *Linear System Theory and Design*.

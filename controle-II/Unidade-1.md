@@ -1433,12 +1433,4 @@ Exercício para casa:
 
 **Orientação para os exercícios:** varie apenas um ganho por vez, a partir da equação característica original. Para $`K_t=0`$, o polinômio é $`(1+K)s^2+2s+K`$. Para $`K=1`$, é $`K_t s^3+2s^2+(2+K_t)s+1`$. Para $`K=0`$, é $`s[K_t s^2+s+(2+K_t)]`$, com um modo fixo na origem. Neste último caso, a FT de referência para saída é nula; não confundir isso com ausência de modos internos. Ao variar $`K_t`$ a partir de zero, a ordem do polinômio muda, exigindo tratamento do ramo no infinito e do caso limite separadamente.
 
-## Referências para estudo e revisão
-
-- University of Washington — Xu Chen, [Lecture 13: The Root Locus Technique](https://faculty.washington.edu/chx/teaching/fbintro/lec13-root-locus-technique/): condições de fase e módulo, centroide, pontos de saída e cruzamento.
-- University of Illinois Urbana-Champaign — [ECE 486: Lecture 11](https://courses.grainger.illinois.edu/ece486/sp2025/documentation/handbook/lec11.html): regras do LGR e análise de estabilidade.
-- Kamran Iqbal — [Introduction to Control Systems, 5.1: Root Locus Fundamentals](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/05%3A_Control_System_Design_with_Root_Locus/5.01%3A_Control_System_Design_with_Root_Locus).
-- Bibliografia complementar: Katsuhiko Ogata, *Engenharia de Controle Moderno*; Norman S. Nise, *Engenharia de Sistemas de Controle*.
-
 *Nota: revisão matemática das anotações, com complementos explicitados nos exemplos. As figuras são esboços e não substituem o cálculo da equação característica.*
-
