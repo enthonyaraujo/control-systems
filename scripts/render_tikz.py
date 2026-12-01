@@ -30,11 +30,11 @@ PREAMBLE = r'''\documentclass[border=5pt]{standalone}
 '''
 
 
-def github_math(text):
+def github_math(text, *, protect_inline=False):
     """Preserva escapes LaTeX que o Markdown do GitHub pode consumir."""
     def inline(match):
         formula = match.group(1)
-        if MATH_ESCAPES.search(formula):
+        if protect_inline or MATH_ESCAPES.search(formula):
             return '$`' + formula + '`$'
         return match.group(0)
 
@@ -119,8 +119,8 @@ def parse(source):
         raise ValueError(f'Bloco TikZ sem fechamento: {source.name}')
     # Delimitadores em linhas separadas para a renderização matemática do GitHub.
     text = DISPLAY.sub(lambda m: '$$\n' + m.group(1) + '\n$$', text)
-    if source.parent.name == 'controle-I':
-        text = github_math(text)
+    # Ambos os cursos usam blocos matemáticos protegidos e centralizados.
+    text = github_math(text, protect_inline=source.parent.name == 'controle-II')
     return text, figures
 
 
