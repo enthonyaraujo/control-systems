@@ -28,7 +28,6 @@ O repositório também reúne anotações, scripts MATLAB, exercícios e modelos
 
 | Material | Conteúdo |
 | :--- | :--- |
-| [MATLAB e Simulink](matlab/README.md) | Seção dedicada à aplicação computacional dos conceitos de sistemas de controle. |
 | [Anotações](matlab/anota%C3%A7%C3%B5es.md) | Anotações sobre MATLAB e Simulink aplicados a sistemas de controle. |
 | [Códigos](matlab/codigos/) | 12 scripts introdutórios: operações básicas, variáveis, números complexos, vetores, matrizes, funções de transferência, frações parciais, polos e zeros, Laplace, resposta ao degrau, realimentação e conexões em série e paralelo. |
 | [Listas de exercícios](matlab/lista_de_exercicios_controle/) | Resoluções computacionais das listas 1, 5, 6, 7 e 8, com scripts MATLAB, gráficos e modelos Simulink. |
