@@ -66,7 +66,7 @@ A geração também é automatizada pelo [GitHub Actions](.github/workflows/rend
 
 ## Tecnologias
 
-[Markdown](https://www.markdownguide.org/) · [LaTeX](https://www.latex-project.org/) · [TikZ/PGFPlots](https://pgfplots.sourceforge.net/) · [SVG](https://www.w3.org/Graphics/SVG/) · [Python](https://www.python.org/) · [Obsidian](https://obsidian.md/) · GitHub Actions · MATLAB · Simulink
+[Markdown](https://www.markdownguide.org/) · [LaTeX](https://www.latex-project.org/) · [TikZ/PGFPlots](https://pgfplots.sourceforge.net/) · [SVG](https://www.w3.org/Graphics/SVG/) · [Python](https://www.python.org/) · [Obsidian](https://obsidian.md/) · GitHub Actions · [MATLAB](https://www.mathworks.com/products/matlab.html) · Simulink
 
 ## Sobre o material
 
