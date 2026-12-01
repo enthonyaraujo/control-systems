@@ -17,12 +17,12 @@ Fórmula geral:
 **a)**
 
 ```math
-\begin{aligned}
-y_0&=\sqrt{x_0}=\sqrt4=2\\
-\left.\frac{df}{dx}\right|_{x=4}&=\frac1{2\sqrt4}=\frac14\\
-y-2&=\frac14(x-4)\\
-y&=\frac x4-1+2
-\end{aligned}
+\begin{gathered}
+y_0=\sqrt{x_0}=\sqrt4=2\\
+\left.\frac{df}{dx}\right|_{x=4}=\frac1{2\sqrt4}=\frac14\\
+y-2=\frac14(x-4)\\
+y=\frac x4-1+2
+\end{gathered}
 ```
 
 ```math
@@ -32,12 +32,12 @@ y&=\frac x4-1+2
 **b)**
 
 ```math
-\begin{aligned}
-y_N&=\sqrt{4{,}001}\approx2{,}00024\quad\text{(não linear)}\\
-y_L&=0{,}25\cdot4{,}001+1=2{,}00025\\
-E_{abs}&=|y_L-y_N|\approx0\\
-E_{rel}&=\frac{|y_L-y_N|}{y_N}
-\end{aligned}
+\begin{gathered}
+y_N=\sqrt{4{,}001}\approx2{,}00024\quad\text{(não linear)}\\
+y_L=0{,}25\cdot4{,}001+1=2{,}00025\\
+E_{abs}=|y_L-y_N|\approx0\\
+E_{rel}=\frac{|y_L-y_N|}{y_N}
+\end{gathered}
 ```
 
 **SISO:**
@@ -78,11 +78,11 @@ FT=\frac{s+2}{s+3}
 ### Sistemas de primeira ordem
 
 ```math
-\begin{aligned}
-C(s)&=R(s)G(s)=\frac1s\frac{a}{s+a}=\frac{a}{s(s+a)}\\
-&=\frac As+\frac B{s+a},\qquad A=1,\ B=-1\\
-c(t)&=1-e^{-at}
-\end{aligned}
+\begin{gathered}
+C(s)=R(s)G(s)=\frac1s\frac{a}{s+a}=\frac{a}{s(s+a)}\\
+=\frac As+\frac B{s+a},\qquad A=1,\ B=-1\\
+c(t)=1-e^{-at}
+\end{gathered}
 ```
 
 Em $t=1/a$:
@@ -377,12 +377,14 @@ a_4s^4+a_3s^3+a_2s^2+a_1s+a_0
 | $s^0$ | $d_3$ | $d_2=0$ | $d_1=0$ |
 
 ```math
-\begin{aligned}
-b_3&=-\frac{\begin{vmatrix}a_4&a_2\\a_3&a_1\end{vmatrix}}{a_3},&b_2&=-\frac{\begin{vmatrix}a_4&a_0\\a_3&0\end{vmatrix}}{a_3}=a_0\\
-b_1&=-\frac{\begin{vmatrix}a_4&0\\a_3&0\end{vmatrix}}{a_3}=0\\
-c_3&=-\frac{\begin{vmatrix}a_3&a_1\\b_3&b_2\end{vmatrix}}{b_3},&c_2&=-\frac{\begin{vmatrix}a_3&0\\b_3&0\end{vmatrix}}{b_3}=0\\
-d_3&=-\frac{\begin{vmatrix}b_3&b_2\\c_3&c_2\end{vmatrix}}{c_3}
-\end{aligned}
+\begin{gathered}
+b_3=-\frac{\begin{vmatrix}a_4&a_2\\a_3&a_1\end{vmatrix}}{a_3},\\
+b_2=-\frac{\begin{vmatrix}a_4&a_0\\a_3&0\end{vmatrix}}{a_3}=a_0\\
+b_1=-\frac{\begin{vmatrix}a_4&0\\a_3&0\end{vmatrix}}{a_3}=0\\
+c_3=-\frac{\begin{vmatrix}a_3&a_1\\b_3&b_2\end{vmatrix}}{b_3},\\
+c_2=-\frac{\begin{vmatrix}a_3&0\\b_3&0\end{vmatrix}}{b_3}=0\\
+d_3=-\frac{\begin{vmatrix}b_3&b_2\\c_3&c_2\end{vmatrix}}{c_3}
+\end{gathered}
 ```
 
 Analisamos as mudanças de sinal na primeira coluna: $a_4,\ a_3,\ b_3,\ c_3,\ d_3$. Se houver mudanças, existem polos no SPD (semiplano direito).
@@ -403,11 +405,13 @@ P(s)=20s^5+8s^4+5s^3+6s^2+1
 | $s^0$ | | | |
 
 ```math
-\begin{aligned}
-b_3&=-\frac{\begin{vmatrix}20&5\\8&6\end{vmatrix}}8=-10,&b_2&=-\frac{\begin{vmatrix}20&0\\8&1\end{vmatrix}}8=-5/2\\
-c_3&=-\frac{\begin{vmatrix}8&6\\-10&-5/2\end{vmatrix}}{-10}=4,&c_2&=1\\
-d_3&=-\frac{\begin{vmatrix}-10&-5/2\\4&1\end{vmatrix}}4=0
-\end{aligned}
+\begin{gathered}
+b_3=-\frac{\begin{vmatrix}20&5\\8&6\end{vmatrix}}8=-10,\\
+b_2=-\frac{\begin{vmatrix}20&0\\8&1\end{vmatrix}}8=-5/2\\
+c_3=-\frac{\begin{vmatrix}8&6\\-10&-5/2\end{vmatrix}}{-10}=4,\\
+c_2=1\\
+d_3=-\frac{\begin{vmatrix}-10&-5/2\\4&1\end{vmatrix}}4=0
+\end{gathered}
 ```
 
 1º Pega a linha acima (par): $P_{aux}(s)=4s^2+1=0$.

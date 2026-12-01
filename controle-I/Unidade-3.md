@@ -21,11 +21,11 @@ Erro ($R-S$) = entrada − saída.
 </p>
 
 ```math
-\begin{aligned}
-E&=R-C\\
-\frac CR&=T\Rightarrow C=TR\\
-E&=R-TR=R(1-T)
-\end{aligned}
+\begin{gathered}
+E=R-C\\
+\frac CR=T\Rightarrow C=TR\\
+E=R-TR=R(1-T)
+\end{gathered}
 ```
 
 ```math
@@ -47,11 +47,11 @@ E=R-C\tag{1}
 ```
 
 ```math
-\begin{aligned}
-E&=R-EG\\
-E(1+G)&=R\\
-E&=\frac R{1+G}
-\end{aligned}
+\begin{gathered}
+E=R-EG\\
+E(1+G)=R\\
+E=\frac R{1+G}
+\end{gathered}
 ```
 
 ```math
@@ -154,11 +154,14 @@ G(s)=\frac{1000(s-8)}{(s+7)(s+9)}
 ```
 
 ```math
-\begin{aligned}
-K_p&=\lim_{s\to0}G(s)\approx-127,&e_D(\infty)&=\frac1{1-127}\approx-7{,}93\times10^{-3}\\
-K_v&=\lim_{s\to0}sG(s)=0,&e_R(\infty)&=\frac10=\infty\\
-K_a&=\lim_{s\to0}s^2G(s)=0,&e_P(\infty)&=\frac10=\infty
-\end{aligned}
+\begin{gathered}
+K_p=\lim_{s\to0}G(s)\approx-127,\\
+e_D(\infty)=\frac1{1-127}\approx-7{,}93\times10^{-3}\\
+K_v=\lim_{s\to0}sG(s)=0,\\
+e_R(\infty)=\frac10=\infty\\
+K_a=\lim_{s\to0}s^2G(s)=0,\\
+e_P(\infty)=\frac10=\infty
+\end{gathered}
 ```
 
 > Obs.: valores formais anotados; o teorema do valor final requer estabilidade da malha fechada, que não ocorre neste exemplo.
@@ -172,12 +175,12 @@ K_a&=\lim_{s\to0}s^2G(s)=0,&e_P(\infty)&=\frac10=\infty
 Tipo 1.
 
 ```math
-\begin{aligned}
-e_R(\infty)&=\frac1{\lim_{s\to0}sG(s)}\\
-0{,}1&=\frac1{\lim_{s\to0}s\frac{K(s+5)}{s(s+6)(s+7)(s+8)}}\\
-0{,}1&=\frac1{5K/(6\cdot7\cdot8)}\\
-336&=0{,}5K
-\end{aligned}
+\begin{gathered}
+e_R(\infty)=\frac1{\lim_{s\to0}sG(s)}\\
+0{,}1=\frac1{\lim_{s\to0}s\frac{K(s+5)}{s(s+6)(s+7)(s+8)}}\\
+0{,}1=\frac1{5K/(6\cdot7\cdot8)}\\
+336=0{,}5K
+\end{gathered}
 ```
 
 ```math
@@ -215,11 +218,11 @@ Superposição:
 ```
 
 ```math
-\begin{aligned}
-E&=R-C=R-(C_R+C_D)\\
-&=R-\frac{G_1G_2R+G_2D}{1+G_1G_2}\\
-&=\frac{R-G_2D}{1+G_1G_2}
-\end{aligned}
+\begin{gathered}
+E=R-C=R-(C_R+C_D)\\
+=R-\frac{G_1G_2R+G_2D}{1+G_1G_2}\\
+=\frac{R-G_2D}{1+G_1G_2}
+\end{gathered}
 ```
 
 ```math
@@ -253,11 +256,11 @@ E&=R-C=R-(C_R+C_D)\\
 ```
 
 ```math
-\begin{aligned}
-E&=R-C=R-(C_R+C_D)\\
-&=R-\frac{G_1G_2R+G_2D}{1+G_1G_2H}\\
-&=\frac{R(1+G_1G_2H-G_1G_2)}{1+G_1G_2H}-\frac{G_2D}{1+G_1G_2H}
-\end{aligned}
+\begin{gathered}
+E=R-C=R-(C_R+C_D)\\
+=R-\frac{G_1G_2R+G_2D}{1+G_1G_2H}\\
+=\frac{R(1+G_1G_2H-G_1G_2)}{1+G_1G_2H}-\frac{G_2D}{1+G_1G_2H}
+\end{gathered}
 ```
 
 ```math
@@ -279,10 +282,10 @@ G_e=\frac G{1+G(H-1)}
 </p>
 
 ```math
-\begin{aligned}
-G_e&=\frac{10/[s(s+5)]}{1+\frac{10}{s(s+5)}(s+3-1)}\\
-&=\frac{10}{s^2+5s+10s+20}=\frac{10}{s^2+15s+20}
-\end{aligned}
+\begin{gathered}
+G_e=\frac{10/[s(s+5)]}{1+\frac{10}{s(s+5)}(s+3-1)}\\
+=\frac{10}{s^2+5s+10s+20}=\frac{10}{s^2+15s+20}
+\end{gathered}
 ```
 
 > Obs.: a resolução usa $s(s+5)$; o desenho parece trazer $s(s+2)$. O valor de regime permanente não muda nesse caso.
@@ -326,21 +329,21 @@ z=e^{Ts},\qquad\boxed{F(z)=\sum_{k=0}^\infty f(kT)z^{-k}}
 </p>
 
 ```math
-\begin{aligned}
-G'(s)&=1-e^{-Ts}\\
-G'(z)&=1-z^{-1}=\frac{z-1}z\\
-G''(s)&=\frac{s+2}{s(s+1)}=\frac As+\frac B{s+1}=\frac2s-\frac1{s+1}\\
-A&=2,\ B=-1\\
-G''(z)&=\frac{2z}{z-1}-\frac z{z-e^{-T}}
-\end{aligned}
+\begin{gathered}
+G'(s)=1-e^{-Ts}\\
+G'(z)=1-z^{-1}=\frac{z-1}z\\
+G''(s)=\frac{s+2}{s(s+1)}=\frac As+\frac B{s+1}=\frac2s-\frac1{s+1}\\
+A=2,\ B=-1\\
+G''(z)=\frac{2z}{z-1}-\frac z{z-e^{-T}}
+\end{gathered}
 ```
 
 ```math
-\begin{aligned}
-G(z)&=G'(z)G''(z)\\
-&=\frac{z-1}z\left(\frac{2z}{z-1}-\frac z{z-e^{-T}}\right)\\
-&=2-\frac{z-1}{z-e^{-T}}
-\end{aligned}
+\begin{gathered}
+G(z)=G'(z)G''(z)\\
+=\frac{z-1}z\left(\frac{2z}{z-1}-\frac z{z-e^{-T}}\right)\\
+=2-\frac{z-1}{z-e^{-T}}
+\end{gathered}
 ```
 
 Onde $T=0{,}5$:
@@ -352,11 +355,11 @@ G(z)=2-\frac{z-1}{z-0{,}606}=\frac{2(z-0{,}606)-(z-1)}{z-0{,}606}\approx\boxed{\
 **Questão 31 (IFPB 2013):** segurador de ordem zero em cascata com circuito RL série, $G(s)=\tau s/(1+\tau s)$, $\tau=L/R$. Para $R=1\,\Omega$, $L=1\,H$ e tempo de amostragem $T=1\,s$:
 
 ```math
-\begin{aligned}
-G''(s)&=\frac1s\frac{\tau s}{1+\tau s}=\frac1{s+1}\\
-G''(z)&=\frac z{z-e^{-T}}\\
-G(z)&=(1-z^{-1})\frac z{z-e^{-T}}=\boxed{\frac{z-1}{z-e^{-T}}}
-\end{aligned}
+\begin{gathered}
+G''(s)=\frac1s\frac{\tau s}{1+\tau s}=\frac1{s+1}\\
+G''(z)=\frac z{z-e^{-T}}\\
+G(z)=(1-z^{-1})\frac z{z-e^{-T}}=\boxed{\frac{z-1}{z-e^{-T}}}
+\end{gathered}
 ```
 
 ### Estabilidade
@@ -396,11 +399,11 @@ G''(s)=\frac{27}{s^2(s+27)}=\frac A{s^2}+\frac Bs+\frac C{s+27}
 ```
 
 ```math
-\begin{aligned}
-A&=\left.\frac{27}{s+27}\right|_{s=0}=1\\
-C&=\left.\frac{27}{s^2}\right|_{s=-27}=\frac{27}{27^2}\approx0{,}037=\frac1{27}\\
-B&=\left.\frac{d}{ds}\frac{27}{s+27}\right|_{s=0}=-\frac1{27}
-\end{aligned}
+\begin{gathered}
+A=\left.\frac{27}{s+27}\right|_{s=0}=1\\
+C=\left.\frac{27}{s^2}\right|_{s=-27}=\frac{27}{27^2}\approx0{,}037=\frac1{27}\\
+B=\left.\frac{d}{ds}\frac{27}{s+27}\right|_{s=0}=-\frac1{27}
+\end{gathered}
 ```
 
 $\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$.
@@ -459,10 +462,15 @@ $a_0=5$, $a_m=1$, $m=4$ (notação do caderno: $a_0$ é o coeficiente de maior g
 | 5ª | $c_2$ | $c_1$ | $c_0$ | | |
 
 ```math
-\begin{aligned}
-b_3&=\begin{vmatrix}1&5\\5&1\end{vmatrix},&b_2&=\begin{vmatrix}1&2\\5&4\end{vmatrix},&b_1&=\begin{vmatrix}1&3\\5&3\end{vmatrix},&b_0&=\begin{vmatrix}1&4\\5&2\end{vmatrix}\\
-c_2&=\begin{vmatrix}b_3&b_0\\b_0&b_3\end{vmatrix},&c_1&=\begin{vmatrix}b_3&b_1\\b_0&b_2\end{vmatrix},&c_0&=\begin{vmatrix}b_3&b_2\\b_0&b_1\end{vmatrix}
-\end{aligned}
+\begin{gathered}
+b_3=\begin{vmatrix}1&5\\5&1\end{vmatrix},\\
+b_2=\begin{vmatrix}1&2\\5&4\end{vmatrix},\\
+b_1=\begin{vmatrix}1&3\\5&3\end{vmatrix},\\
+b_0=\begin{vmatrix}1&4\\5&2\end{vmatrix}\\
+c_2=\begin{vmatrix}b_3&b_0\\b_0&b_3\end{vmatrix},\\
+c_1=\begin{vmatrix}b_3&b_1\\b_0&b_2\end{vmatrix},\\
+c_0=\begin{vmatrix}b_3&b_2\\b_0&b_1\end{vmatrix}
+\end{gathered}
 ```
 
 **Exemplo (slide 24):**
@@ -487,14 +495,14 @@ $a_0=1$, $a_m=-0{,}08$, $m=4$.
 | 5ª | $c_2$ | $c_1$ | $c_0$ | | |
 
 ```math
-\begin{aligned}
-b_3&=\begin{vmatrix}-0{,}08&1\\1&-0{,}08\end{vmatrix}\approx-0{,}99\\
-b_2&=\begin{vmatrix}-0{,}08&-1{,}2\\1&0{,}3\end{vmatrix}\approx1{,}17\\
-b_1&=\begin{vmatrix}-0{,}08&0{,}07\\1&0{,}07\end{vmatrix}\approx-0{,}07\\
-b_0&=\begin{vmatrix}-0{,}08&0{,}3\\1&-1{,}2\end{vmatrix}\approx-0{,}2\\
-c_2&=\begin{vmatrix}-0{,}99&-0{,}2\\-0{,}2&-0{,}99\end{vmatrix}\approx0{,}94\\
-c_0&=\begin{vmatrix}-0{,}99&1{,}17\\-0{,}2&-0{,}07\end{vmatrix}\approx0{,}3
-\end{aligned}
+\begin{gathered}
+b_3=\begin{vmatrix}-0{,}08&1\\1&-0{,}08\end{vmatrix}\approx-0{,}99\\
+b_2=\begin{vmatrix}-0{,}08&-1{,}2\\1&0{,}3\end{vmatrix}\approx1{,}17\\
+b_1=\begin{vmatrix}-0{,}08&0{,}07\\1&0{,}07\end{vmatrix}\approx-0{,}07\\
+b_0=\begin{vmatrix}-0{,}08&0{,}3\\1&-1{,}2\end{vmatrix}\approx-0{,}2\\
+c_2=\begin{vmatrix}-0{,}99&-0{,}2\\-0{,}2&-0{,}99\end{vmatrix}\approx0{,}94\\
+c_0=\begin{vmatrix}-0{,}99&1{,}17\\-0{,}2&-0{,}07\end{vmatrix}\approx0{,}3
+\end{gathered}
 ```
 
 $|b_3|>|b_0|$ e $|c_2|>|c_0|$: sistema estável.
@@ -516,12 +524,12 @@ E(z)=\frac R{1+G}
 Dado que $E=R-C$ e $C=GE$:
 
 ```math
-\begin{aligned}
-E&=R-GE\\
-E+GE&=R\\
-E(1+G)&=R\\
-E&=\frac R{1+G}
-\end{aligned}
+\begin{gathered}
+E=R-GE\\
+E+GE=R\\
+E(1+G)=R\\
+E=\frac R{1+G}
+\end{gathered}
 ```
 
 ```math

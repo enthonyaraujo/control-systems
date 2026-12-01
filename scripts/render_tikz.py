@@ -38,10 +38,49 @@ def github_math(text):
             return '$`' + formula + '`$'
         return match.group(0)
 
+    def center_aligned(match):
+        # Cada linha deve ser centralizada, não apenas o bloco inteiro.
+        # As marcas de alinhamento internas a matrizes e grupos LaTeX
+        # precisam permanecer intactas.
+        body = match.group(1)
+        tokens = re.finditer(
+            r'\\begin\{([^}]+)\}|\\end\{([^}]+)\}|\\(?:[a-zA-Z]+|.)|[{}&]',
+            body,
+        )
+        environments, depth, column = [], 0, 0
+        pieces, last = [], 0
+        for token in tokens:
+            value = token.group(0)
+            if token.group(1):
+                environments.append(token.group(1))
+            elif token.group(2):
+                environments.pop()
+            elif value == '{':
+                depth += 1
+            elif value == '}':
+                depth -= 1
+            elif not environments and depth == 0:
+                if value == r'\\':
+                    column = 0
+                elif value == '&':
+                    pieces.append(body[last:token.start()])
+                    # Alinhamento de uma igualdade: remove a marca.
+                    # Outra equação na mesma linha: cria uma linha própria.
+                    pieces.append(r'\\' + '\n' if column % 2 else '')
+                    column += 1
+                    last = token.end()
+        pieces.append(body[last:])
+        return r'\begin{gathered}' + ''.join(pieces) + r'\end{gathered}'
+
+    def fenced(formula):
+        formula = re.sub(
+            r'\\begin\{aligned\}(.*?)\\end\{aligned\}',
+            center_aligned, formula, flags=re.S,
+        )
+        return '```math\n' + formula + '```'
+
     def display(formula):
-        # Um resultado completo em \boxed, sem coluna de alinhamento, não
-        # deve ocupar a primeira coluna do ambiente aligned. Exibe-o em
-        # bloco próprio, centralizado, sem alterar a expressão matemática.
+        # Mantém resultados destacados em blocos próprios.
         result = re.fullmatch(
             r'\\begin\{aligned\}\n(.*?)\\\\\n(\\boxed\{[^\n]+\})\n\\end\{aligned\}\n',
             formula, re.S,
@@ -49,10 +88,10 @@ def github_math(text):
         if result:
             steps, boxed = result.groups()
             return (
-                '```math\n\\begin{aligned}\n' + steps +
-                '\n\\end{aligned}\n```\n\n```math\n' + boxed + '\n```'
+                fenced('\\begin{aligned}\n' + steps + '\n\\end{aligned}\n')
+                + '\n\n' + fenced(boxed + '\n')
             )
-        return '```math\n' + formula + '```'
+        return fenced(formula)
 
     # Processa o texto fora dos blocos matemáticos separadamente.
     parts = MATH_DISPLAY.split(text)

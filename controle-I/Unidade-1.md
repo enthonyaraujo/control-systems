@@ -79,11 +79,11 @@ F(s)=\frac{s^3+2s^2+6s+7}{s^2+s+5}=\frac{N(s)}{D(s)}
 Pela divisão: quociente + resto/divisor.
 
 ```math
-\begin{aligned}
-s^3+2s^2+6s+7-(s^3+s^2+5s)&=s^2+s+7\\
-s^2+s+7-(s^2+s+5)&=2\\
-F(s)&=s+1+\frac{2}{s^2+s+5}
-\end{aligned}
+\begin{gathered}
+s^3+2s^2+6s+7-(s^3+s^2+5s)=s^2+s+7\\
+s^2+s+7-(s^2+s+5)=2\\
+F(s)=s+1+\frac{2}{s^2+s+5}
+\end{gathered}
 ```
 
 O grau de $N(s)$ agora é menor, logo aplica-se o método de frações parciais.
@@ -123,11 +123,11 @@ Sendo $K=a+jb$, $|K|=\sqrt{a^2+b^2}$ e $\theta=\arctan(-b/a)$ (sinal anotado no 
 Aplica $\sum V(s)=0$ no domínio de Laplace:
 
 ```math
-\begin{aligned}
--V(s)+LsI(s)+RI(s)+\frac{1}{sC}I(s)&=0\\
-V(s)&=\left(Ls+R+\frac1{sC}\right)I(s)\\
-\frac{I(s)}{V(s)}&=\frac1{Ls+R+\frac1{sC}}
-\end{aligned}
+\begin{gathered}
+-V(s)+LsI(s)+RI(s)+\frac{1}{sC}I(s)=0\\
+V(s)=\left(Ls+R+\frac1{sC}\right)I(s)\\
+\frac{I(s)}{V(s)}=\frac1{Ls+R+\frac1{sC}}
+\end{gathered}
 \tag{1}
 ```
 
@@ -140,21 +140,21 @@ Note que $i_C(t)=C\frac{dv_C(t)}{dt}$. Aplicando Laplace de ambos os lados, util
 $C$ é constante; pelo teorema da linearidade podemos retirá-la de dentro da Laplace.
 
 ```math
-\begin{aligned}
-\mathcal L\{i_C(t)\}&=\mathcal L\left\{C\frac{dv_C(t)}{dt}\right\}\\
-I(s)&=C\mathcal L\left\{\frac{dv_C(t)}{dt}\right\}\\
-I(s)&=CsV_C(s)
-\end{aligned}
+\begin{gathered}
+\mathcal L\{i_C(t)\}=\mathcal L\left\{C\frac{dv_C(t)}{dt}\right\}\\
+I(s)=C\mathcal L\left\{\frac{dv_C(t)}{dt}\right\}\\
+I(s)=CsV_C(s)
+\end{gathered}
 \tag{2}
 ```
 
 Substituindo (2) em (1), com condições iniciais nulas:
 
 ```math
-\begin{aligned}
-\frac{sCV_C(s)}{V(s)}&=\frac1{Ls+R+\frac1{sC}}\\
-\frac{V_C(s)}{V(s)}&=\frac1{s^2LC+sRC+1}
-\end{aligned}
+\begin{gathered}
+\frac{sCV_C(s)}{V(s)}=\frac1{Ls+R+\frac1{sC}}\\
+\frac{V_C(s)}{V(s)}=\frac1{s^2LC+sRC+1}
+\end{gathered}
 ```
 
 ```math
@@ -172,23 +172,23 @@ Análise de malha: determinar $I_2(s)/V(s)$.
 **Malha 1:**
 
 ```math
-\begin{aligned}
--V+R_1I_1+sL(I_1-I_2)&=0\\
--V+R_1I_1+sLI_1-sLI_2&=0\\
--V+(R_1+sL)I_1-sLI_2&=0
-\end{aligned}
+\begin{gathered}
+-V+R_1I_1+sL(I_1-I_2)=0\\
+-V+R_1I_1+sLI_1-sLI_2=0\\
+-V+(R_1+sL)I_1-sLI_2=0
+\end{gathered}
 \tag{1}
 ```
 
 **Malha 2:**
 
 ```math
-\begin{aligned}
-sL(I_2-I_1)+R_2I_2+\frac1{sC}I_2&=0\\
--sLI_1+sLI_2+R_2I_2+\frac1{sC}I_2&=0\\
-I_1&=\frac{I_2(sL+R_2+1/(sC))}{sL}\\
-I_1&=I_2\left(\frac{s^2LC+sR_2C+1}{s^2LC}\right)
-\end{aligned}
+\begin{gathered}
+sL(I_2-I_1)+R_2I_2+\frac1{sC}I_2=0\\
+-sLI_1+sLI_2+R_2I_2+\frac1{sC}I_2=0\\
+I_1=\frac{I_2(sL+R_2+1/(sC))}{sL}\\
+I_1=I_2\left(\frac{s^2LC+sR_2C+1}{s^2LC}\right)
+\end{gathered}
 \tag{2}
 ```
 
@@ -293,11 +293,11 @@ Torques em $J_1$:
 </p>
 
 ```math
-\begin{aligned}
-\sum T&=0\\
-T-(J_1s^2+D_1s+K)\Theta_1+K\Theta_2&=0\\
-(J_1s^2+D_1s+K)\Theta_1-K\Theta_2&=T
-\end{aligned}
+\begin{gathered}
+\sum T=0\\
+T-(J_1s^2+D_1s+K)\Theta_1+K\Theta_2=0\\
+(J_1s^2+D_1s+K)\Theta_1-K\Theta_2=T
+\end{gathered}
 \tag{1}
 ```
 
@@ -354,13 +354,13 @@ $D$: destino; $O$: origem.
 </p>
 
 ```math
-\begin{aligned}
-J_{eq}&=J_1\left(\frac{N_2}{N_1}\right)^2+J_2+J_3\left(\frac{N_3}{N_4}\right)^2\\
-&=2\left(\frac{12}{4}\right)^2+1+16\left(\frac4{16}\right)^2=20\\
-D_{eq}&=D_1\left(\frac{N_2}{N_1}\right)^2+D_2+D_3\left(\frac{N_3}{N_4}\right)^2\\
-&=1\left(\frac{12}{4}\right)^2+2+32\left(\frac4{16}\right)^2=13\\
-K_{eq}&=64\left(\frac4{16}\right)^2=4
-\end{aligned}
+\begin{gathered}
+J_{eq}=J_1\left(\frac{N_2}{N_1}\right)^2+J_2+J_3\left(\frac{N_3}{N_4}\right)^2\\
+=2\left(\frac{12}{4}\right)^2+1+16\left(\frac4{16}\right)^2=20\\
+D_{eq}=D_1\left(\frac{N_2}{N_1}\right)^2+D_2+D_3\left(\frac{N_3}{N_4}\right)^2\\
+=1\left(\frac{12}{4}\right)^2+2+32\left(\frac4{16}\right)^2=13\\
+K_{eq}=64\left(\frac4{16}\right)^2=4
+\end{gathered}
 ```
 
 ```math
@@ -406,10 +406,10 @@ $K_{cea}$: constante FCEM.
 **LKT:**
 
 ```math
-\begin{aligned}
--E_a+(R_a+sL_a)I_a+V_{cea}&=0\\
-(sL_a+R_a)I_a+V_{cea}&=E_a
-\end{aligned}
+\begin{gathered}
+-E_a+(R_a+sL_a)I_a+V_{cea}=0\\
+(sL_a+R_a)I_a+V_{cea}=E_a
+\end{gathered}
 \tag{2}
 ```
 
@@ -450,10 +450,10 @@ Obs.: considerando a indutância da armadura muito pequena em relação à resis
 ```
 
 ```math
-\begin{aligned}
-\frac{\Theta_m}{E_a}&=\frac1{\left[\frac{R_a}{K_T}(J_ms+D_m)+K_{cea}\right]s}\\
-&=\frac{K_T/R_a}{s\left[J_ms+D_m+\frac{K_{cea}K_T}{R_a}\right]}
-\end{aligned}
+\begin{gathered}
+\frac{\Theta_m}{E_a}=\frac1{\left[\frac{R_a}{K_T}(J_ms+D_m)+K_{cea}\right]s}\\
+=\frac{K_T/R_a}{s\left[J_ms+D_m+\frac{K_{cea}K_T}{R_a}\right]}
+\end{gathered}
 ```
 
 ```math
