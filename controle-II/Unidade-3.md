@@ -187,7 +187,7 @@ G(s)=\begin{bmatrix}1&0\end{bmatrix}\frac{1}{s^2+3s+2}\begin{bmatrix}s+3&1\\-2&s
 
 ## Realização da FT
 
-Considere uma função de transferência racional própria SISO ($`m\le n`$), com denominador mônico. Se $`m<n`$, a função de transferência é estritamente própria e $`D=0`$; se $`m=n`$, há transmissão direta e $`D=b_n`$. Uma mesma função de transferência admite diferentes realizações.
+Considere uma função de transferência racional própria SISO ($`m\le n`$), com denominador mônico. Se $`m\lt n`$, a função de transferência é estritamente própria e $`D=0`$; se $`m=n`$, há transmissão direta e $`D=b_n`$. Uma mesma função de transferência admite diferentes realizações.
 
 ```math
 G(s)=\frac{b_ms^m+b_{m-1}s^{m-1}+\cdots+b_1s+b_0}{s^n+a_{n-1}s^{n-1}+\cdots+a_1s+a_0}
@@ -267,7 +267,7 @@ Portanto, um sistema representado pelo par $`(A,B)`$ é dito controlável se, e 
 \mathcal C=\begin{bmatrix}B&AB&A^2B&\cdots&A^{n-1}B\end{bmatrix}
 ```
 
-tiver posto igual a $`n`$ ($`\operatorname{posto}(\mathcal C)=n`$). Para $`m`$ entradas, $`\mathcal C\in\mathbb R^{n\times nm}`$.
+tiver posto igual a $`n`$ ($`\mathrm{posto}(\mathcal C)=n`$). Para $`m`$ entradas, $`\mathcal C\in\mathbb R^{n\times nm}`$.
 
 **Exemplo:** considere um circuito elétrico:
 
@@ -306,7 +306,7 @@ AB=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin
 ```
 
 ```math
-\mathcal C=\begin{bmatrix}1&-1\\1&-1\end{bmatrix},\qquad\operatorname{posto}(\mathcal C)=1
+\mathcal C=\begin{bmatrix}1&-1\\1&-1\end{bmatrix},\qquad\mathrm{posto}(\mathcal C)=1
 ```
 
 **Sistema não controlável.**
@@ -441,7 +441,7 @@ AB=\begin{bmatrix}-1&2\\-2&-1\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=\begi
 \mathcal C=\begin{bmatrix}1&-1\\0&-2\end{bmatrix}
 ```
 
-$`\det(\mathcal C)\ne0`$, $`\operatorname{posto}(\mathcal C)=2`$ (sistema controlável).
+$`\det(\mathcal C)\ne0`$, $`\mathrm{posto}(\mathcal C)=2`$ (sistema controlável).
 
 **1) Polinômio desejado:**
 
@@ -575,7 +575,7 @@ O diagrama considera $`D=0`$ e uma única entrada e saída. Definindo $`\hat x=\
 **Teorema:** para o sistema aumentado com $`D=0`$ e $`p`$ saídas integradas, o par $`(\hat A,\hat B)`$ é controlável se, e somente se, $`(A,B)`$ for controlável e
 
 ```math
-\operatorname{posto}\begin{bmatrix}A&B\\C&0_{p\times m}\end{bmatrix}=n+p.
+\mathrm{posto}\begin{bmatrix}A&B\\C&0_{p\times m}\end{bmatrix}=n+p.
 ```
 
 No caso SISO, a matriz do teste é quadrada, de ordem $`n+1`$. A condição adicional pode ser obtida pelo teste PBH aplicado ao modo em $`s=0`$ do sistema aumentado; a controlabilidade da planta, sozinha, não é suficiente.
@@ -636,7 +636,7 @@ A matriz de controlabilidade é dada por:
 ```
 
 ```math
-\det(\hat{\mathcal C})=2\ne0,\qquad\operatorname{posto}(\hat{\mathcal C})=3
+\det(\hat{\mathcal C})=2\ne0,\qquad\mathrm{posto}(\hat{\mathcal C})=3
 ```
 
 Logo, o sistema aumentado é controlável e os três polos podem ser alocados.

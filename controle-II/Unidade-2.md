@@ -53,7 +53,7 @@ A compensação por avanço de fase introduz fase positiva, podendo aumentar a m
 O controlador por avanço de fase é dado pela seguinte FT:
 
 ```math
-G_c(s)=K\frac{s+z}{s+p},\qquad K>0,\quad 0<z<p
+G_c(s)=K\frac{s+z}{s+p},\qquad K>0,\quad 0\lt z\lt p
 ```
 
 <p align="center">
@@ -296,7 +296,7 @@ O par desejado é obtido, mas o terceiro polo em $`-2{,}6`$ não está suficient
 O controlador por atraso de fase é indicado quando se deseja melhorar o erro em regime permanente com pequena alteração da dinâmica na faixa dos polos originalmente dominantes. Pode introduzir uma cauda lenta na resposta.
 
 ```math
-\boxed{G_c(s)=K\frac{s+z}{s+p},\qquad K>0,\quad 0<p<z}
+\boxed{G_c(s)=K\frac{s+z}{s+p},\qquad K>0,\quad 0\lt p\lt z}
 ```
 
 Representado no plano complexo $`s`$, temos:
@@ -323,8 +323,8 @@ A função de transferência do circuito é dada por:
 K=\frac{C_1}{C_2},\qquad z=\frac{1}{R_1C_1},\qquad p=\frac{1}{R_2C_2}
 ```
 
-- $`R_1C_1<R_2C_2`$: controlador por **atraso** de fase ($`z>p`$).
-- $`R_1C_1>R_2C_2`$: controlador por **avanço** de fase ($`z<p`$).
+- $`R_1C_1\lt R_2C_2`$: controlador por **atraso** de fase ($`z>p`$).
+- $`R_1C_1>R_2C_2`$: controlador por **avanço** de fase ($`z\lt p`$).
 
 Atraso e avanço não são idênticos a PI e PD: ambos possuem polo e zero finitos; PI tem polo na origem e PD ideal não possui polo finito.
 
@@ -1279,7 +1279,7 @@ Condição de fase:
 2\theta_z\equiv510^\circ\equiv150^\circ\pmod{360^\circ}
 ```
 
-Escolhendo $`0<\theta_z<180^\circ`$, segue $`\theta_z=75^\circ`$.
+Escolhendo $`0\lt \theta_z\lt 180^\circ`$, segue $`\theta_z=75^\circ`$.
 
 ```math
 \boxed{z=2+\frac{2\sqrt3}{\tan75^\circ}\approx2{,}9282}

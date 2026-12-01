@@ -30,12 +30,20 @@ PREAMBLE = r'''\documentclass[border=5pt]{standalone}
 '''
 
 
-def github_math(text, *, protect_inline=False):
+def github_math(text, *, full_compatibility=False):
     """Preserva escapes LaTeX que o Markdown do GitHub pode consumir."""
+    def compatible(formula):
+        # O renderizador do GitHub restringe alguns comandos e pode
+        # interpretar o sinal < como início de uma tag HTML.
+        if full_compatibility:
+            formula = formula.replace(r'\operatorname{', r'\mathrm{')
+            formula = formula.replace('<', r'\lt ')
+        return formula
+
     def inline(match):
         formula = match.group(1)
-        if protect_inline or MATH_ESCAPES.search(formula):
-            return '$`' + formula + '`$'
+        if full_compatibility or MATH_ESCAPES.search(formula):
+            return '$`' + compatible(formula) + '`$'
         return match.group(0)
 
     def center_aligned(match):
@@ -77,7 +85,7 @@ def github_math(text, *, protect_inline=False):
             r'\\begin\{aligned\}(.*?)\\end\{aligned\}',
             center_aligned, formula, flags=re.S,
         )
-        return '```math\n' + formula + '```'
+        return '```math\n' + compatible(formula) + '```'
 
     def display(formula):
         # Mantém resultados destacados em blocos próprios.
@@ -120,7 +128,7 @@ def parse(source):
     # Delimitadores em linhas separadas para a renderização matemática do GitHub.
     text = DISPLAY.sub(lambda m: '$$\n' + m.group(1) + '\n$$', text)
     # Ambos os cursos usam blocos matemáticos protegidos e centralizados.
-    text = github_math(text, protect_inline=source.parent.name == 'controle-II')
+    text = github_math(text, full_compatibility=source.parent.name == 'controle-II')
     return text, figures
 
 

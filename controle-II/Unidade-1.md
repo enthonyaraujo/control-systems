@@ -34,7 +34,7 @@ D(s)+KN(s)=0,\qquad K\geq 0
 
 As raízes dependem de $`K`$ (de $`0`$ a $`\infty`$). Para $`K=0`$, os polos de malha aberta são os pontos iniciais do LGR, ainda que a FT entrada–saída possa se tornar identicamente nula.
 
-**Polos de um sistema de segunda ordem subamortecido ($`0<\zeta<1`$):**
+**Polos de um sistema de segunda ordem subamortecido ($`0\lt \zeta\lt 1`$):**
 
 ```math
 \boxed{s=-\zeta\omega_n\pm\omega_n\sqrt{1-\zeta^2}\,j}
@@ -142,7 +142,7 @@ Representando no plano complexo $`s`$:
 
 ### Função de transferência em malha fechada
 
-1. Para $`0<K<1`$: raízes reais e distintas (constantes de tempo diferentes).
+1. Para $`0\lt K\lt 1`$: raízes reais e distintas (constantes de tempo diferentes).
 2. Para $`K=1`$: raízes reais iguais (sistema criticamente amortecido).
 3. Para $`K>1`$: raízes complexas conjugadas, com envoltória exponencial de constante de tempo $`1\,\mathrm{s}`$.
 
@@ -257,7 +257,7 @@ L_0(s)=\frac{1}{s(s+2)}
 </p>
 
 - $`L_0(s)`$ é negativo no segmento real entre $`-2`$ e $`0`$, de modo que $`K=-1/L_0(s)>0`$.
-- Nos demais segmentos reais, $`L_0(s)>0`$, o que exigiria $`K<0`$.
+- Nos demais segmentos reais, $`L_0(s)>0`$, o que exigiria $`K\lt 0`$.
 
 **Regra do eixo real:** um ponto regular do eixo real pertence ao LGR de ganho positivo se houver um número ímpar de polos e zeros **reais** de malha aberta à sua direita, contando multiplicidades. Pares conjugados complexos não alteram essa paridade.
 
@@ -393,7 +393,7 @@ Neste exemplo específico, o centroide coincide com o ponto de saída $`s=-1`$, 
 Se os polos/zeros são complexos conjugados, temos:
 
 ```math
-\boxed{\sigma=\frac{\sum\operatorname{Re}(p_i)-\sum\operatorname{Re}(z_i)}{n-m}}
+\boxed{\sigma=\frac{\sum\mathrm{Re}(p_i)-\sum\mathrm{Re}(z_i)}{n-m}}
 ```
 
 - Polos: $`-x\pm jy`$.
@@ -486,7 +486,7 @@ D(j\omega)+KN(j\omega)=0
 As partes real e imaginária da **soma completa** devem ser simultaneamente nulas:
 
 ```math
-\begin{gathered}\operatorname{Re}[D(j\omega)+KN(j\omega)]=0\\\operatorname{Im}[D(j\omega)+KN(j\omega)]=0\end{gathered}
+\begin{gathered}\mathrm{Re}[D(j\omega)+KN(j\omega)]=0\\\mathrm{Im}[D(j\omega)+KN(j\omega)]=0\end{gathered}
 ```
 
 A solução $`\omega=0`$ corresponde à origem e deve ser analisada separadamente; não se deve dividir por $`\omega`$ sem considerar esse caso.
@@ -606,7 +606,7 @@ Q(s)=3s^2+K=3s^2+6
 \boxed{s=\pm j\sqrt2}
 ```
 
-Em $`K=6`$, o polinômio é $`(s+3)(s^2+2)`$. Portanto, $`0<K<6`$ é a faixa de estabilidade assintótica; $`K>6`$ implica dois polos no semiplano direito. Em $`K=6`$, a dinâmica livre é marginalmente estável; em $`K=0`$, há um polo simples na origem.
+Em $`K=6`$, o polinômio é $`(s+3)(s^2+2)`$. Portanto, $`0\lt K\lt 6`$ é a faixa de estabilidade assintótica; $`K>6`$ implica dois polos no semiplano direito. Em $`K=6`$, a dinâmica livre é marginalmente estável; em $`K=0`$, há um polo simples na origem.
 
 #### 7. Ângulos de partida de um polo complexo e chegada de um zero complexo
 
@@ -787,19 +787,19 @@ Para o sistema ser estável, $`b_1>0`$ (positivo), pois não pode ter mudança d
 Multiplicando por $`-1`$:
 
 ```math
-\frac{K-30}{5}<0
+\frac{K-30}{5}\lt 0
 ```
 ```math
-K-30<0
+K-30\lt 0
 ```
 ```math
-K<30
+K\lt 30
 ```
 
 Faixa de $`K`$ para estabilidade:
 
 ```math
-\boxed{0<K<30}
+\boxed{0\lt K\lt 30}
 ```
 
 **K para o sistema ser instável — 2º método: Routh-Hurwitz.**
@@ -815,10 +815,10 @@ Faixa de $`K`$ para estabilidade:
 b_1=-\frac{K-30}{5}
 ```
 
-Para o sistema ser instável, $`b_1<0`$ (negativo), pois tem que ter mudança de sinal.
+Para o sistema ser instável, $`b_1\lt 0`$ (negativo), pois tem que ter mudança de sinal.
 
 ```math
--\left(\frac{K-30}{5}\right)<0
+-\left(\frac{K-30}{5}\right)\lt 0
 ```
 ```math
 \frac{K-30}{5}>0
@@ -834,7 +834,7 @@ K-30>0
 
 | Estabilidade | Valores de $`K`$ |
 |---|---|
-| Estável | $`0<K<30`$ |
+| Estável | $`0\lt K\lt 30`$ |
 | Instável | $`K>30`$ |
 | Marginalmente estável (dinâmica livre) | $`K=0`$ ou $`K=30`$ |
 
@@ -1090,7 +1090,7 @@ Q(s)=(K_{\mathrm{crit}}+5)s^2+4K_{\mathrm{crit}}
 \boxed{s=\pm j\sqrt{\frac{4K_{\mathrm{crit}}}{K_{\mathrm{crit}}+5}}\approx\pm j0{,}90695}
 ```
 
-A faixa de estabilidade assintótica é $`0<K<K_{\mathrm{crit}}`$. Em $`K=K_{\mathrm{crit}}`$, há um par imaginário simples e o terceiro polo é $`-(5+K_{\mathrm{crit}})`$. Para $`K>K_{\mathrm{crit}}`$, a primeira coluna de Routh tem duas mudanças de sinal.
+A faixa de estabilidade assintótica é $`0\lt K\lt K_{\mathrm{crit}}`$. Em $`K=K_{\mathrm{crit}}`$, há um par imaginário simples e o terceiro polo é $`-(5+K_{\mathrm{crit}})`$. Para $`K>K_{\mathrm{crit}}`$, a primeira coluna de Routh tem duas mudanças de sinal.
 
 ## Exemplo 4 — Sistema com zeros complexos
 
@@ -1275,7 +1275,7 @@ Para $`\omega\neq0`$, segue que $`\omega^2=192/9=64/3`$. Assim:
 \boxed{s=\pm j\frac{8}{\sqrt3}\approx\pm j4{,}6188}
 ```
 
-A primeira coluna de Routh é $`1,9,182/3,(34944-27K)/182,K`$. Logo, $`0<K<11648/9`$ garante estabilidade assintótica. Para $`K>11648/9`$, há dois polos no semiplano direito.
+A primeira coluna de Routh é $`1,9,182/3,(34944-27K)/182,K`$. Logo, $`0\lt K\lt 11648/9`$ garante estabilidade assintótica. Para $`K>11648/9`$, há dois polos no semiplano direito.
 
 **5. Ângulo de partida (complemento):** no polo $`p=-3+j\sqrt{55}`$, os ângulos dos vetores dos outros polos são $`112{,}0243^\circ`$, $`90^\circ`$ e $`90^\circ`$. Portanto:
 
