@@ -14,6 +14,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 BLOCK = re.compile(r'^```tikz[ \t]*\n(.*?)^```[ \t]*$', re.M | re.S)
 DISPLAY = re.compile(r'^\$\$([^\n]+?)\$\$[ \t]*$', re.M)
+MATH_DISPLAY = re.compile(r'^\$\$[ \t]*\n(.*?)^\$\$[ \t]*$', re.M | re.S)
+MATH_INLINE = re.compile(r'(?<![\$`])\$(?![\$`])([^$\n`]+?)\$(?!\$)')
+MATH_ESCAPES = re.compile(r'\\[{}%\\]')
 NS = '{http://www.w3.org/2000/svg}'
 PREAMBLE = r'''\documentclass[border=5pt]{standalone}
 \usepackage[T1]{fontenc}
@@ -25,6 +28,24 @@ PREAMBLE = r'''\documentclass[border=5pt]{standalone}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathmorphing,shapes.geometric}
 '''
+
+
+def github_math(text):
+    """Preserva escapes LaTeX que o Markdown do GitHub pode consumir."""
+    def inline(match):
+        formula = match.group(1)
+        if MATH_ESCAPES.search(formula):
+            return '$`' + formula + '`$'
+        return match.group(0)
+
+    # Processa o texto fora dos blocos matemáticos separadamente.
+    parts = MATH_DISPLAY.split(text)
+    for i in range(len(parts)):
+        if i % 2:
+            parts[i] = '```math\n' + parts[i] + '```'
+        else:
+            parts[i] = MATH_INLINE.sub(inline, parts[i])
+    return ''.join(parts)
 
 
 def parse(source):
@@ -43,6 +64,8 @@ def parse(source):
         raise ValueError(f'Bloco TikZ sem fechamento: {source.name}')
     # Delimitadores em linhas separadas para a renderização matemática do GitHub.
     text = DISPLAY.sub(lambda m: '$$\n' + m.group(1) + '\n$$', text)
+    if source.parent.name == 'controle-I':
+        text = github_math(text)
     return text, figures
 
 

@@ -4,9 +4,9 @@
 
 Fórmula geral:
 
-$$
+```math
 \boxed{y-y_0=\left.\frac{df}{dx}\right|_{x=x_0}(x-x_0)}
-$$
+```
 
 **Exemplo:**
 
@@ -16,7 +16,7 @@ $$
 
 **a)**
 
-$$
+```math
 \begin{aligned}
 y_0&=\sqrt{x_0}=\sqrt4=2\\
 \left.\frac{df}{dx}\right|_{x=4}&=\frac1{2\sqrt4}=\frac14\\
@@ -24,18 +24,18 @@ y-2&=\frac14(x-4)\\
 y&=\frac x4-1+2\\
 \boxed{y=0{,}25x+1}
 \end{aligned}
-$$
+```
 
 **b)**
 
-$$
+```math
 \begin{aligned}
 y_N&=\sqrt{4{,}001}\approx2{,}00024\quad\text{(não linear)}\\
 y_L&=0{,}25\cdot4{,}001+1=2{,}00025\\
 E_{abs}&=|y_L-y_N|\approx0\\
 E_{rel}&=\frac{|y_L-y_N|}{y_N}
 \end{aligned}
-$$
+```
 
 **SISO:**
 
@@ -43,9 +43,9 @@ $$
   <img src="assets/unidade-2/figura-01.svg" alt="Figura 1 — Linearização" />
 </p>
 
-$$
+```math
 y-y_0=\left.\frac{df}{dx}\right|_{x=x_0}(x-x_0)
-$$
+```
 
 **MISO ou MIMO:**
 
@@ -53,9 +53,9 @@ $$
   <img src="assets/unidade-2/figura-02.svg" alt="Figura 2 — Linearização" />
 </p>
 
-$$
+```math
 z-z_0=\left.\frac{\partial f}{\partial x}\right|_0(x-x_0)+\left.\frac{\partial f}{\partial y}\right|_0(y-y_0)
-$$
+```
 
 > Obs.: o desenho é MISO; as derivadas parciais foram identificadas conforme a variável de cada termo (os índices aparecem trocados no caderno).
 
@@ -63,9 +63,9 @@ $$
 
 Polos e zeros:
 
-$$
+```math
 FT=\frac{s+2}{s+3}
-$$
+```
 
 - Zeros: fazem o numerador tender a zero.
 - Polos: fazem a função tender a infinito (denominador tende a zero).
@@ -74,19 +74,19 @@ $$
 
 ### Sistemas de primeira ordem
 
-$$
+```math
 \begin{aligned}
 C(s)&=R(s)G(s)=\frac1s\frac{a}{s+a}=\frac{a}{s(s+a)}\\
 &=\frac As+\frac B{s+a},\qquad A=1,\ B=-1\\
 c(t)&=1-e^{-at}
 \end{aligned}
-$$
+```
 
 Em $t=1/a$:
 
-$$
+```math
 c(t)=1-e^{-1}=0{,}632
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-03.svg" alt="Figura 3 — Sistemas de primeira ordem" />
@@ -107,9 +107,9 @@ Em ordem de rapidez anotada:
 
 Função de transferência geral de segunda ordem:
 
-$$
+```math
 \boxed{G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}}
-$$
+```
 
 $\omega_n$: frequência natural; $\zeta$: coeficiente de amortecimento.
 
@@ -117,69 +117,69 @@ $\omega_n$: frequência natural; $\zeta$: coeficiente de amortecimento.
 
 **a)**
 
-$$
+```math
 G(s)=\frac{12}{s^2+8s+12}
-$$
+```
 
-$$
+```math
 \omega_n^2=12\Rightarrow\omega_n=\sqrt{12},\qquad 2\zeta\omega_n=8\Rightarrow\zeta=\frac8{2\sqrt{12}}\approx1{,}15
-$$
+```
 
 **b)**
 
-$$
+```math
 G(s)=\frac{16}{s^2+8s+16}
-$$
+```
 
-$$
+```math
 \omega_n=\sqrt{16}=4,\qquad\zeta=\frac8{2\cdot4}=1
-$$
+```
 
 #### Tempo de pico
 
-$$
+```math
 \boxed{T_p=\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}}
-$$
+```
 
 Relacionado com a parte imaginária.
 
 #### Ultrapassagem percentual
 
-$$
+```math
 \boxed{\%UP=\frac{c_{max}-c_{final}}{c_{final}}\cdot100}
-$$
+```
 
-$$
+```math
 \boxed{\%UP=e^{-\frac{\zeta\pi}{\sqrt{1-\zeta^2}}}\cdot100}
-$$
+```
 
 Isolando o zeta:
 
-$$
+```math
 \boxed{\zeta=\frac{-\ln(\%UP/100)}{\sqrt{\pi^2+\ln^2(\%UP/100)}}}
-$$
+```
 
 #### Tempo de acomodação
 
-$$
+```math
 \boxed{T_s=\frac4{\zeta\omega_n}}
-$$
+```
 
 Relaciona-se com a parte real.
 
 #### Tempo de subida
 
-$$
+```math
 \boxed{T_r=\frac{\pi-\beta}{\omega_n\sqrt{1-\zeta^2}}}
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-04.svg" alt="Figura 4 — Tempo de subida" />
 </p>
 
-$$
+```math
 \beta=\arctan\left(\frac{\omega_n\sqrt{1-\zeta^2}}{-\zeta\omega_n}\right)
-$$
+```
 
 > Obs.: o desenho mede $\beta$ a partir do eixo real negativo; para esse ângulo agudo, usa-se $\zeta\omega_n$ positivo no denominador.
 
@@ -191,21 +191,21 @@ $$
 
 Valor final = setpoint.
 
-$$
+```math
 \boxed{f(\infty)=\lim_{s\to0}sF(s)}
-$$
+```
 
 ### Resposta do sistema com polos adicionais
 
-$$
+```math
 \frac1{(s^2+2s+5)(s+20)}
-$$
+```
 
 $(s+20)$ é desprezado porque esse polo está muito distante. Por via de regra é adotada uma distância de cinco constantes de tempo.
 
-$$
+```math
 p_{1,2}=-1\pm j2
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-06.svg" alt="Figura 6 — Resposta do sistema com polos adicionais" />
@@ -221,9 +221,9 @@ $19\tau>5\tau$: logo podemos desprezar o polo (notação do caderno).
 
 **Série:** multiplica as FTs.
 
-$$
+```math
 \frac CR=G_1G_2
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-08.svg" alt="Figura 8 — Diagrama de bloco" />
@@ -231,9 +231,9 @@ $$
 
 **Paralelo:** soma/subtrai as FTs.
 
-$$
+```math
 \frac CR=G_1+G_2
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-09.svg" alt="Figura 9 — Diagrama de bloco" />
@@ -241,9 +241,9 @@ $$
 
 **Realimentação:**
 
-$$
+```math
 \frac CR=\frac G{1\pm GH}
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-10.svg" alt="Figura 10 — Diagrama de bloco" />
@@ -337,17 +337,17 @@ $$
 
 Fórmula geral (Mason):
 
-$$
+```math
 \boxed{\frac{C(s)}{R(s)}=\frac{\sum_k T_k\Delta_k}{\Delta}}
-$$
+```
 
 - $T_k$: ganho do caminho direto $k$.
 - $\Delta_k$: determinante considerando os laços que não tocam o caminho direto $k$.
 - $k$: índice dos caminhos diretos.
 
-$$
+```math
 \Delta=1-\sum G_L+\sum G_{L\,2\times2}-\sum G_{L\,3\times3}+\cdots
-$$
+```
 
 Ganhos dos laços; produtos dos ganhos dos laços que não se tocam dois a dois, três a três etc.
 
@@ -357,9 +357,9 @@ Ganhos dos laços; produtos dos ganhos dos laços que não se tocam dois a dois,
 
 Polinômio do exemplo:
 
-$$
+```math
 a_4s^4+a_3s^3+a_2s^2+a_1s+a_0
-$$
+```
 
 <p align="center">
   <img src="assets/unidade-2/figura-25.svg" alt="Figura 25 — Critério de Routh-Hurwitz" />
@@ -373,22 +373,22 @@ $$
 | $s^1$ | $c_3$ | $c_2=0$ | $c_1=0$ |
 | $s^0$ | $d_3$ | $d_2=0$ | $d_1=0$ |
 
-$$
+```math
 \begin{aligned}
 b_3&=-\frac{\begin{vmatrix}a_4&a_2\\a_3&a_1\end{vmatrix}}{a_3},&b_2&=-\frac{\begin{vmatrix}a_4&a_0\\a_3&0\end{vmatrix}}{a_3}=a_0\\
 b_1&=-\frac{\begin{vmatrix}a_4&0\\a_3&0\end{vmatrix}}{a_3}=0\\
 c_3&=-\frac{\begin{vmatrix}a_3&a_1\\b_3&b_2\end{vmatrix}}{b_3},&c_2&=-\frac{\begin{vmatrix}a_3&0\\b_3&0\end{vmatrix}}{b_3}=0\\
 d_3&=-\frac{\begin{vmatrix}b_3&b_2\\c_3&c_2\end{vmatrix}}{c_3}
 \end{aligned}
-$$
+```
 
 Analisamos as mudanças de sinal na primeira coluna: $a_4,\ a_3,\ b_3,\ c_3,\ d_3$. Se houver mudanças, existem polos no SPD (semiplano direito).
 
 ### Caso especial: linha de zeros
 
-$$
+```math
 P(s)=20s^5+8s^4+5s^3+6s^2+1
-$$
+```
 
 | Potência | 1ª coluna | 2ª coluna | 3ª coluna |
 |---|---:|---:|---:|
@@ -399,21 +399,21 @@ $$
 | $s^1$ | 0 | 0 | 0 |
 | $s^0$ | | | |
 
-$$
+```math
 \begin{aligned}
 b_3&=-\frac{\begin{vmatrix}20&5\\8&6\end{vmatrix}}8=-10,&b_2&=-\frac{\begin{vmatrix}20&0\\8&1\end{vmatrix}}8=-5/2\\
 c_3&=-\frac{\begin{vmatrix}8&6\\-10&-5/2\end{vmatrix}}{-10}=4,&c_2&=1\\
 d_3&=-\frac{\begin{vmatrix}-10&-5/2\\4&1\end{vmatrix}}4=0
 \end{aligned}
-$$
+```
 
 1º Pega a linha acima (par): $P_{aux}(s)=4s^2+1=0$.
 
 2º Deriva ela; esse valor é a nova linha de zeros:
 
-$$
+```math
 \frac{dP_{aux}(s)}{ds}=8s
-$$
+```
 
 | Potência | 1ª coluna | 2ª coluna | 3ª coluna |
 |---|---:|---:|---:|
@@ -436,9 +436,9 @@ Polinômio geral: 2 SPD, 1 SPE (semiplano esquerdo), 2 no eixo $j\omega$.
 
 Malha fechada:
 
-$$
+```math
 G(s)=\frac K{s^3+18s^2+77s+K}
-$$
+```
 
 | Potência | 1ª coluna | 2ª coluna |
 |---|---|---|
@@ -449,20 +449,20 @@ $$
 
 **Estável:**
 
-$$
+```math
 \frac{1386-K}{18}>0\Rightarrow K<1386
-$$
+```
 
 **Instável:**
 
-$$
+```math
 \frac{1386-K}{18}<0\Rightarrow K>1386
-$$
+```
 
 **Marginalmente estável (limiar da estabilidade):**
 
-$$
+```math
 \frac{1386-K}{18}=0\Rightarrow K=1386
-$$
+```
 
 > Obs.: considerando $K>0$, a faixa estável completa é $0<K<1386$.
