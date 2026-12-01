@@ -1,8 +1,10 @@
 # Sistemas de Controle
 
-Anotações das disciplinas de **Sistemas de Controle I e II** do curso de Engenharia de Computação da Universidade Federal Rural do Semi-Árido (UFERSA).
+Anotações e materiais práticos das disciplinas de **Sistemas de Controle I e II** do curso de Engenharia de Computação da Universidade Federal Rural do Semi-Árido (UFERSA).
 
 O material reúne conceitos teóricos, demonstrações matemáticas, exemplos resolvidos, circuitos e diagramas de controle, transcritos das anotações de aula para Markdown. As equações são escritas em LaTeX e as figuras são reconstruídas em TikZ, sem utilizar recortes dos cadernos originais.
+
+O repositório também reúne anotações, scripts MATLAB, exercícios e modelos Simulink para complementar o estudo teórico com aplicações práticas.
 
 ## Conteúdo
 
@@ -22,11 +24,23 @@ O material reúne conceitos teóricos, demonstrações matemáticas, exemplos re
 | [Unidade 2](controle-II/Unidade-2.md) | Projeto de controladores por avanço e atraso de fase, controladores P, PI, PD e PID. |
 | [Unidade 3](controle-II/Unidade-3.md) | Representação por variáveis de estado, controlabilidade, alocação de polos, observabilidade e observadores de estado. |
 
-## Como acessar as anotações
+### MATLAB e Simulink
+
+| Material | Conteúdo |
+| :--- | :--- |
+| [MATLAB e Simulink](matlab/README.md) | Seção dedicada à aplicação computacional dos conceitos de sistemas de controle. |
+| [Anotações](matlab/anota%C3%A7%C3%B5es.md) | Anotações sobre MATLAB e Simulink aplicados a sistemas de controle. |
+| [Códigos](matlab/codigos/) | 12 scripts introdutórios: operações básicas, variáveis, números complexos, vetores, matrizes, funções de transferência, frações parciais, polos e zeros, Laplace, resposta ao degrau, realimentação e conexões em série e paralelo. |
+| [Listas de exercícios](matlab/lista_de_exercicios_controle/) | Resoluções computacionais das listas 1, 5, 6, 7 e 8, com scripts MATLAB, gráficos e modelos Simulink. |
+
+Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink (`.slx`), além das anotações e dos materiais de exercícios.
+
+## Como acessar o material
 
 - **GitHub:** acesse as unidades pelos links acima. Os 133 gráficos e diagramas já estão disponíveis em formato vetorial SVG.
 - **Obsidian:** abra ou importe a pasta [`obsidian/`](obsidian/). Instale e ative o plugin comunitário [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) para renderizar os diagramas diretamente no Markdown.
 - **Ferramentas de IA:** utilize os arquivos de `obsidian/`, que preservam o texto, as equações e o código-fonte dos diagramas.
+- **MATLAB e Simulink:** abra a pasta do exercício ou código desejado no MATLAB, execute os arquivos `.m` e abra os modelos `.slx` no Simulink. Alguns scripts podem requerer o Control System Toolbox ou o Symbolic Math Toolbox.
 
 ## Geração dos diagramas
 
@@ -53,8 +67,8 @@ A geração também é automatizada pelo [GitHub Actions](.github/workflows/rend
 
 ## Tecnologias
 
-[Markdown](https://www.markdownguide.org/) · [LaTeX](https://www.latex-project.org/) · [TikZ/PGFPlots](https://pgfplots.sourceforge.net/) · [SVG](https://www.w3.org/Graphics/SVG/) · [Python](https://www.python.org/) · [Obsidian](https://obsidian.md/) · GitHub Actions
+[Markdown](https://www.markdownguide.org/) · [LaTeX](https://www.latex-project.org/) · [TikZ/PGFPlots](https://pgfplots.sourceforge.net/) · [SVG](https://www.w3.org/Graphics/SVG/) · [Python](https://www.python.org/) · [Obsidian](https://obsidian.md/) · GitHub Actions · MATLAB · Simulink
 
 ## Sobre o material
 
-Repositório destinado ao estudo e à consulta dos conteúdos abordados em sala de aula. O material não substitui a bibliografia das disciplinas.
+Repositório destinado ao estudo, à consulta e à prática dos conteúdos abordados em sala de aula. O material não substitui a bibliografia das disciplinas.
