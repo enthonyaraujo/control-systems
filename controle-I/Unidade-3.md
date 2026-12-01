@@ -24,9 +24,12 @@ Erro ($R-S$) = entrada − saída.
 \begin{aligned}
 E&=R-C\\
 \frac CR&=T\Rightarrow C=TR\\
-E&=R-TR=R(1-T)\\
-\boxed{e(\infty)=\lim_{s\to0}sR(1-T)}
+E&=R-TR=R(1-T)
 \end{aligned}
+```
+
+```math
+\boxed{e(\infty)=\lim_{s\to0}sR(1-T)}
 ```
 
 **Erro em regime permanente em função de $G(s)$:**
@@ -47,9 +50,12 @@ E=R-C\tag{1}
 \begin{aligned}
 E&=R-EG\\
 E(1+G)&=R\\
-E&=\frac R{1+G}\\
-\boxed{e(\infty)=\lim_{s\to0}s\frac R{1+G}}
+E&=\frac R{1+G}
 \end{aligned}
+```
+
+```math
+\boxed{e(\infty)=\lim_{s\to0}s\frac R{1+G}}
 ```
 
 **Exemplo:** para o sistema a seguir, calcule (entrada em degrau unitário):
@@ -170,9 +176,12 @@ Tipo 1.
 e_R(\infty)&=\frac1{\lim_{s\to0}sG(s)}\\
 0{,}1&=\frac1{\lim_{s\to0}s\frac{K(s+5)}{s(s+6)(s+7)(s+8)}}\\
 0{,}1&=\frac1{5K/(6\cdot7\cdot8)}\\
-336&=0{,}5K\\
-\boxed{K=672}
+336&=0{,}5K
 \end{aligned}
+```
+
+```math
+\boxed{K=672}
 ```
 
 ### Distúrbio

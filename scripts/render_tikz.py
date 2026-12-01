@@ -38,11 +38,27 @@ def github_math(text):
             return '$`' + formula + '`$'
         return match.group(0)
 
+    def display(formula):
+        # Um resultado completo em \boxed, sem coluna de alinhamento, não
+        # deve ocupar a primeira coluna do ambiente aligned. Exibe-o em
+        # bloco próprio, centralizado, sem alterar a expressão matemática.
+        result = re.fullmatch(
+            r'\\begin\{aligned\}\n(.*?)\\\\\n(\\boxed\{[^\n]+\})\n\\end\{aligned\}\n',
+            formula, re.S,
+        )
+        if result:
+            steps, boxed = result.groups()
+            return (
+                '```math\n\\begin{aligned}\n' + steps +
+                '\n\\end{aligned}\n```\n\n```math\n' + boxed + '\n```'
+            )
+        return '```math\n' + formula + '```'
+
     # Processa o texto fora dos blocos matemáticos separadamente.
     parts = MATH_DISPLAY.split(text)
     for i in range(len(parts)):
         if i % 2:
-            parts[i] = '```math\n' + parts[i] + '```'
+            parts[i] = display(parts[i])
         else:
             parts[i] = MATH_INLINE.sub(inline, parts[i])
     return ''.join(parts)

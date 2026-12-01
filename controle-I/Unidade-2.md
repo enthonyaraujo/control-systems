@@ -21,9 +21,12 @@ Fórmula geral:
 y_0&=\sqrt{x_0}=\sqrt4=2\\
 \left.\frac{df}{dx}\right|_{x=4}&=\frac1{2\sqrt4}=\frac14\\
 y-2&=\frac14(x-4)\\
-y&=\frac x4-1+2\\
-\boxed{y=0{,}25x+1}
+y&=\frac x4-1+2
 \end{aligned}
+```
+
+```math
+\boxed{y=0{,}25x+1}
 ```
 
 **b)**

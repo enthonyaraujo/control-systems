@@ -153,9 +153,12 @@ Substituindo (2) em (1), com condições iniciais nulas:
 ```math
 \begin{aligned}
 \frac{sCV_C(s)}{V(s)}&=\frac1{Ls+R+\frac1{sC}}\\
-\frac{V_C(s)}{V(s)}&=\frac1{s^2LC+sRC+1}\\
-\boxed{\frac{V_C(s)}{V(s)}=\frac{1/(LC)}{s^2+\frac RL s+\frac1{LC}}}
+\frac{V_C(s)}{V(s)}&=\frac1{s^2LC+sRC+1}
 \end{aligned}
+```
+
+```math
+\boxed{\frac{V_C(s)}{V(s)}=\frac{1/(LC)}{s^2+\frac RL s+\frac1{LC}}}
 ```
 
 ### Circuito complexo por análise de malha/nodal
@@ -449,9 +452,12 @@ Obs.: considerando a indutância da armadura muito pequena em relação à resis
 ```math
 \begin{aligned}
 \frac{\Theta_m}{E_a}&=\frac1{\left[\frac{R_a}{K_T}(J_ms+D_m)+K_{cea}\right]s}\\
-&=\frac{K_T/R_a}{s\left[J_ms+D_m+\frac{K_{cea}K_T}{R_a}\right]}\\
-\boxed{\frac{\Theta_m}{E_a}=\frac{\frac{K_T}{R_a}\frac1{J_m}}{s\left[s+\frac1{J_m}\left(D_m+\frac{K_TK_{cea}}{R_a}\right)\right]}}
+&=\frac{K_T/R_a}{s\left[J_ms+D_m+\frac{K_{cea}K_T}{R_a}\right]}
 \end{aligned}
+```
+
+```math
+\boxed{\frac{\Theta_m}{E_a}=\frac{\frac{K_T}{R_a}\frac1{J_m}}{s\left[s+\frac1{J_m}\left(D_m+\frac{K_TK_{cea}}{R_a}\right)\right]}}
 ```
 
 ### Constantes mecânicas
