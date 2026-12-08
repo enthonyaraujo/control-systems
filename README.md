@@ -6,6 +6,10 @@ O material reúne conceitos teóricos, demonstrações matemáticas, exemplos re
 
 O repositório também reúne anotações, scripts MATLAB, exercícios e modelos Simulink para complementar o estudo teórico com aplicações práticas.
 
+## Portal de estudos
+
+[Acessar Sistemas de Controle](https://enthonyaraujo.github.io/control_systems/) — unidades, equações, diagramas e materiais MATLAB em uma interface de leitura com busca e índice.
+
 ## Conteúdo
 
 ### Sistemas de Controle I
@@ -30,16 +34,21 @@ O repositório também reúne anotações, scripts MATLAB, exercícios e modelos
 | :--- | :--- |
 | [Anotações](matlab/anota%C3%A7%C3%B5es.md) | Anotações sobre MATLAB e Simulink aplicados a sistemas de controle. |
 | [Códigos](matlab/codigos/) | 12 scripts introdutórios: operações básicas, variáveis, números complexos, vetores, matrizes, funções de transferência, frações parciais, polos e zeros, Laplace, resposta ao degrau, realimentação e conexões em série e paralelo. |
-| [Listas de exercícios](matlab/lista_de_exercicios_controle/) | Resoluções computacionais das listas 1, 5, 6, 7 e 8, com scripts MATLAB, gráficos e modelos Simulink. |
+| [Listas de exercícios](matlab/materiais.md) | Resoluções computacionais das listas 1, 5, 6, 7 e 8, com scripts MATLAB, gráficos e modelos Simulink. |
 
 Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink (`.slx`), além das anotações e dos materiais de exercícios.
 
 ## Como acessar o material
 
+- **Portal:** [acesse pelo navegador](https://enthonyaraujo.github.io/control_systems/). A página lê as versões geradas com SVG, sem alterar as fontes Obsidian.
 - **GitHub:** acesse as unidades pelos links acima. Os 133 gráficos e diagramas já estão disponíveis em formato vetorial SVG.
 - **Obsidian:** abra ou importe a pasta [`obsidian/`](obsidian/). Instale e ative o plugin comunitário [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) para renderizar os diagramas diretamente no Markdown.
 - **Ferramentas de IA:** utilize os arquivos de `obsidian/`, que preservam o texto, as equações e o código-fonte dos diagramas.
 - **MATLAB e Simulink:** abra a pasta do exercício ou código desejado no MATLAB, execute os arquivos `.m` e abra os modelos `.slx` no Simulink. Alguns scripts podem requerer o Control System Toolbox ou o Symbolic Math Toolbox.
+
+## Portal local e publicação
+
+Para visualizar localmente, execute `python3 -m http.server 8000` na raiz e acesse `http://localhost:8000/`. Para publicar, configure **Settings → Pages → Source → GitHub Actions** e execute o workflow **Publicar portal de estudos** na aba Actions. Ele publica alterações da branch principal e é executado novamente após a geração bem-sucedida das unidades e diagramas pelo workflow de TikZ.
 
 ## Geração dos diagramas
 
