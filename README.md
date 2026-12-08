@@ -8,7 +8,7 @@ O repositório também reúne anotações, scripts MATLAB, exercícios e modelos
 
 ## Portal de estudos
 
-[Acessar Sistemas de Controle](https://enthonyaraujo.github.io/control_systems/) — unidades, equações, diagramas e materiais MATLAB em uma interface de leitura com busca e índice.
+[Acessar Sistemas de Controle](https://enthonyaraujo.github.io/study-portal/controle/) — unidades, equações, diagramas e materiais MATLAB em uma interface de leitura com busca e índice.
 
 ## Conteúdo
 
@@ -40,15 +40,15 @@ Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink
 
 ## Como acessar o material
 
-- **Portal:** [acesse pelo navegador](https://enthonyaraujo.github.io/control_systems/). A página lê as versões geradas com SVG, sem alterar as fontes Obsidian.
+- **Portal:** [acesse pelo navegador](https://enthonyaraujo.github.io/study-portal/controle/). A página lê as versões geradas com SVG, sem alterar as fontes Obsidian.
 - **GitHub:** acesse as unidades pelos links acima. Os 133 gráficos e diagramas já estão disponíveis em formato vetorial SVG.
 - **Obsidian:** abra ou importe a pasta [`obsidian/`](obsidian/). Instale e ative o plugin comunitário [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) para renderizar os diagramas diretamente no Markdown.
 - **Ferramentas de IA:** utilize os arquivos de `obsidian/`, que preservam o texto, as equações e o código-fonte dos diagramas.
 - **MATLAB e Simulink:** abra a pasta do exercício ou código desejado no MATLAB, execute os arquivos `.m` e abra os modelos `.slx` no Simulink. Alguns scripts podem requerer o Control System Toolbox ou o Symbolic Math Toolbox.
 
-## Portal local e publicação
+## Portal e publicação
 
-Para visualizar localmente, execute `python3 -m http.server 8000` na raiz e acesse `http://localhost:8000/`. Para publicar, configure **Settings → Pages → Source → GitHub Actions** e execute o workflow **Publicar portal de estudos** na aba Actions. Ele publica alterações da branch principal e é executado novamente após a geração bem-sucedida das unidades e diagramas pelo workflow de TikZ.
+O [Study Portal](https://github.com/enthonyaraujo/study-portal) carrega as versões geradas com SVG e sincroniza este repositório periodicamente. O endereço anterior permanece como redirecionamento.
 
 ## Geração dos diagramas
 
