@@ -48,7 +48,7 @@ Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink
 
 ## Portal e publicação
 
-O [Study Portal](https://github.com/enthonyaraujo/study-portal) carrega as versões geradas com SVG e sincroniza este repositório periodicamente. O endereço anterior permanece como redirecionamento.
+O [Study Portal](https://github.com/enthonyaraujo/study-portal) carrega as versões geradas com SVG e sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Study Portal.
 
 ## Geração dos diagramas
 
