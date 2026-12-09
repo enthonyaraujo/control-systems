@@ -8,7 +8,7 @@ O repositório também reúne anotações, scripts MATLAB, exercícios e modelos
 
 ## Portal de estudos
 
-[Acessar Sistemas de Controle](https://enthonyaraujo.github.io/study-portal/controle/) — unidades, equações, diagramas e materiais MATLAB em uma interface de leitura com busca e índice.
+[Acessar Sistemas de Controle](https://enthonyaraujo.github.io/eng-comp/controle/) — unidades, equações, diagramas e materiais MATLAB em uma interface de leitura com busca e índice.
 
 ## Conteúdo
 
@@ -40,7 +40,7 @@ Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink
 
 ## Como acessar o material
 
-- **Portal:** [acesse pelo navegador](https://enthonyaraujo.github.io/study-portal/controle/). A página lê as versões geradas com SVG, sem alterar as fontes Obsidian.
+- **Portal:** [acesse pelo navegador](https://enthonyaraujo.github.io/eng-comp/controle/). A página lê as versões geradas com SVG, sem alterar as fontes Obsidian.
 - **GitHub:** acesse as unidades pelos links acima. Os 133 gráficos e diagramas já estão disponíveis em formato vetorial SVG.
 - **Obsidian:** abra ou importe a pasta [`obsidian/`](obsidian/). Instale e ative o plugin comunitário [TikZJax](https://github.com/artisticat1/obsidian-tikzjax) para renderizar os diagramas diretamente no Markdown.
 - **Ferramentas de IA:** utilize os arquivos de `obsidian/`, que preservam o texto, as equações e o código-fonte dos diagramas.
@@ -48,7 +48,7 @@ Ao todo, a pasta `matlab/` reúne 25 arquivos MATLAB (`.m`) e 3 modelos Simulink
 
 ## Portal e publicação
 
-O [Study Portal](https://github.com/enthonyaraujo/study-portal) carrega as versões geradas com SVG e sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Study Portal.
+O [Portal de Estudos](https://github.com/enthonyaraujo/eng-comp) carrega as versões geradas com SVG e sincroniza este repositório periodicamente. A publicação é mantida exclusivamente no Portal de Estudos.
 
 ## Geração dos diagramas
 
